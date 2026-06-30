@@ -4,8 +4,12 @@ const app = express();
 
 let globalHit =0;
 
+function middleWareHitCounter(req , res , next){
+    globalHit++;
+    next();
+}
 
-app.get("/add",function(req, res){
+app.get("/add",middleWareHitCounter,function(req, res){
     let num1 = parseInt(req.query.a);
     let num2 = parseInt(req.query.b);
 
@@ -15,7 +19,7 @@ app.get("/add",function(req, res){
 
 })
 
-app.get("/multiply",function(req, res){
+app.get("/multiply",middleWareHitCounter,function(req, res){
     let num1 = parseInt(req.query.a);
     let num2 = parseInt(req.query.b);
 
@@ -23,6 +27,12 @@ app.get("/multiply",function(req, res){
         product : num1*num2
     })
 
+})
+
+app.get("/getHits", function(req, res){
+    res.status(200).json({
+        "number of hits ": globalHit
+    })
 })
 
 
